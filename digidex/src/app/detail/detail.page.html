@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button defaultHref="/home"></ion-back-button>
+      </ion-buttons>
+      <ion-title size="large">Detalles del Digimon</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="circular"></ion-spinner>
+    <p>Cargando detalles...</p>
+  </div>
+
+  <!-- Digimon Card -->
+  <div class="detail-container" *ngIf="!isLoading && digimon">
+    <ion-card>
+      <ion-card-content>
+        <div class="digimon-image-container">
+          <img [src]="digimon.img" [alt]="digimon.name" class="digimon-image" />
+        </div>
+
+        <h1 class="digimon-name-detail">{{ digimon.name }}</h1>
+
+        <div class="digimon-info">
+          <div class="info-item">
+            <span class="info-label">Nivel:</span>
+            <span class="info-value">{{ digimon.level }}</span>
+          </div>
+        </div>
+
+        <ion-button expand="block" fill="solid" color="primary" routerLink="/home">
+          Volver
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Not Found State -->
+  <div class="not-found" *ngIf="!isLoading && !digimon">
+    <p>No se encontró el Digimon solicitado</p>
+    <ion-button [routerLink]="['/home']" fill="outline"> Volver a Inicio</ion-button>
+  </div>
+</ion-content>

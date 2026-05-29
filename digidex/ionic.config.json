@@ -1,0 +1,7 @@
+{
+  "name": "digidex",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

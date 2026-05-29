@@ -1,0 +1,94 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+  gap: 20px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+  border-radius: 16px;
+
+  ion-spinner {
+    --color: #a855f7;
+  }
+
+  p {
+    color: #6b21a8;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.digimon-name {
+  font-weight: 700;
+  background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-size: 18px;
+}
+
+.digimon-level {
+  color: #f97316;
+  font-size: 14px;
+  margin-top: 5px;
+  font-weight: 600;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b21a8;
+  font-size: 16px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.15) 0%, rgba(236, 72, 153, 0.15) 100%);
+  border-radius: 16px;
+  margin: 20px;
+
+  p {
+    margin: 0;
+    font-weight: 500;
+  }
+}
+
+ion-item {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --border-radius: 12px;
+  border-radius: 12px;
+  margin: 8px 12px;
+  border: 2px solid transparent;
+
+  &:active {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.2) 0%, rgba(236, 72, 153, 0.2) 100%);
+    border-color: #a855f7;
+    box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+    transform: translateY(-2px);
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1) 0%, rgba(236, 72, 153, 0.1) 100%);
+  }
+}
+
+ion-avatar {
+  width: 70px !important;
+  height: 70px !important;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #06b6d4 0%, #0ea5e9 100%);
+  box-shadow: 0 4px 8px rgba(6, 182, 212, 0.3);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+  }
+}

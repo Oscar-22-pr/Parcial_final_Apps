@@ -1,0 +1,155 @@
+/*
+ * App Global CSS
+ * ----------------------------------------------------------------------------
+ * Put style rules here that you want to apply globally. These styles are for
+ * the entire app and not just one component. Additionally, this file can be
+ * used as an entry point to import other CSS/Sass files to be included in the
+ * output CSS.
+ * For more information on global stylesheets, visit the documentation:
+ * https://ionicframework.com/docs/layout/global-stylesheets
+ */
+
+/* Core CSS required for Ionic components to work properly */
+@import "@ionic/angular/css/core.css";
+
+/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/normalize.css";
+@import "@ionic/angular/css/structure.css";
+@import "@ionic/angular/css/typography.css";
+@import "@ionic/angular/css/display.css";
+
+/* Optional CSS utils that can be commented out */
+@import "@ionic/angular/css/padding.css";
+@import "@ionic/angular/css/float-elements.css";
+@import "@ionic/angular/css/text-alignment.css";
+@import "@ionic/angular/css/text-transformation.css";
+@import "@ionic/angular/css/flex-utils.css";
+
+/**
+ * Ionic Dark Mode
+ * -----------------------------------------------------
+ * For more info, please see:
+ * https://ionicframework.com/docs/theming/dark-mode
+ */
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Custom Theme Colors - DigiDex */
+:root {
+  --ion-color-primary: #a855f7;
+  --ion-color-primary-rgb: 168, 85, 247;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #9333ea;
+  --ion-color-primary-tint: #c084fc;
+
+  --ion-color-secondary: #ec4899;
+  --ion-color-secondary-rgb: 236, 72, 153;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #db2777;
+  --ion-color-secondary-tint: #f472b6;
+
+  --ion-color-tertiary: #06b6d4;
+  --ion-color-tertiary-rgb: 6, 182, 212;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0891b2;
+  --ion-color-tertiary-tint: #22d3ee;
+}
+
+/* Global Styles */
+body {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+}
+
+/* @import "@ionic/angular/css/palettes/dark.always.css"; */
+/* @import "@ionic/angular/css/palettes/dark.class.css"; */
+@import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Custom Theme Colors - DigiDex */
+:root {
+  --ion-color-primary: #a855f7;
+  --ion-color-primary-rgb: 168, 85, 247;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #9333ea;
+  --ion-color-primary-tint: #c084fc;
+
+  --ion-color-secondary: #ec4899;
+  --ion-color-secondary-rgb: 236, 72, 153;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #db2777;
+  --ion-color-secondary-tint: #f472b6;
+
+  --ion-color-tertiary: #06b6d4;
+  --ion-color-tertiary-rgb: 6, 182, 212;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #0891b2;
+  --ion-color-tertiary-tint: #22d3ee;
+}
+
+/* Global Styles */
+body {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.05) 0%, rgba(236, 72, 153, 0.05) 100%);
+}
+
+ion-toolbar {
+  background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+  --background: linear-gradient(90deg, #7c3aed 0%, #ec4899 100%);
+
+  ion-title {
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+}
+
+ion-searchbar {
+  --background: rgba(124, 58, 237, 0.1);
+  --border-radius: 12px;
+  --box-shadow: 0 4px 12px rgba(168, 85, 247, 0.2);
+  --color: #6b21a8;
+  --placeholder-color: #a855f7;
+
+  &::part(input) {
+    border: 2px solid transparent;
+    transition: border-color 0.3s ease;
+  }
+
+  &:focus-within::part(input) {
+    border-color: #a855f7;
+  }
+}
+
+ion-spinner {
+  --color: #a855f7;
+}
+
+ion-list {
+  padding: 12px;
+  background: transparent;
+}
+
+ion-button {
+  --border-radius: 12px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+
+  &[color="primary"] {
+    --background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+    --box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+  }
+}
+
+ion-back-button {
+  --color: white;
+}
+
+ion-header {
+  box-shadow: 0 8px 16px rgba(168, 85, 247, 0.2);
+}

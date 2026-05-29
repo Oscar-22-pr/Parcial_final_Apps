@@ -1,0 +1,49 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>DigiDex</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">DigiDex</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Buscador -->
+  <ion-searchbar
+    placeholder="Buscar Digimon..."
+    (ionInput)="onSearchChange($event)"
+    showCancelButton="focus"
+  ></ion-searchbar>
+
+  <!-- Loading Spinner -->
+  <div class="loading-container" *ngIf="isLoading">
+    <ion-spinner name="circular"></ion-spinner>
+    <p>Cargando Digimons...</p>
+  </div>
+
+  <!-- Lista de Digimons -->
+  <ion-list *ngIf="!isLoading && filteredDigimons.length > 0">
+    <ion-item *ngFor="let digimon of filteredDigimons" (click)="goToDetail(digimon)" button>
+      <ion-avatar slot="start">
+        <img [src]="digimon.img" [alt]="digimon.name" />
+      </ion-avatar>
+      <ion-label>
+        <h2 class="digimon-name">{{ digimon.name }}</h2>
+        <p class="digimon-level">Nivel: {{ digimon.level }}</p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Mensaje cuando no hay resultados -->
+  <div class="no-results" *ngIf="!isLoading && filteredDigimons.length === 0">
+    <p *ngIf="searchTerm">No se encontraron Digimons que coincidan con "{{ searchTerm }}"</p>
+    <p *ngIf="!searchTerm">No hay Digimons disponibles</p>
+  </div>
+</ion-content>
